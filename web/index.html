@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot Bilgi Havuzu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f7d46'/><path d='M9 22C9 13 15 9 23 9c0 9-5 15-14 13z' fill='white'/></svg>">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menu" class="icon-btn" aria-label="Menüyü aç/kapat">☰</button>
+    <a href="#/" class="brand">Spring Boot <span>Bilgi Havuzu</span></a>
+    <button id="search-open" class="search-btn">Ara… <kbd>⌘K</kbd></button>
+    <button id="theme" class="icon-btn" aria-label="Açık/koyu tema">◐</button>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Konular"></nav>
+    <main id="view" tabindex="-1"></main>
+  </div>
+
+  <dialog id="search" aria-label="Arama">
+    <input id="search-input" type="search" placeholder="Terim, annotation veya konu ara" autocomplete="off">
+    <ul id="search-results"></ul>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
