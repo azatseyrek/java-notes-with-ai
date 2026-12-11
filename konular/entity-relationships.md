@@ -144,3 +144,7 @@ private User user; // her Address bir User'a bağlı olmak zorunda
 ```
 
 `nullable` ve `unique` schema generation sırasında uygulanır; migration kullanıyorsan constraint'i migration'da da yazman gerekir.
+
+## Yanlış sandıklarım
+
+**Yanlış:** `mappedBy` ile `@JoinColumn` aynı görevi görür. **Doğrusu:** `@JoinColumn` owning side'da foreign key column'unu tanımlar; `mappedBy` inverse side'da "mapping karşı taraftaki şu field'da" der, column oluşturmaz. (Soru: 2026-11-25)

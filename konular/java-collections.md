@@ -255,3 +255,7 @@ for (User user : users) {
 | `get(0)` | Tipte yok | Var |
 
 **Önemli:** Her List bir Iterable'dır, her Iterable bir List değildir. Bu yüzden `Iterable` değerini doğrudan `List`'e cast etmek güvenli değildir. Repository tarafındaki karşılığı: [Repository](repository.md).
+
+## Yanlış sandıklarım
+
+**Yanlış:** `List` üzerinde doğrudan `users.filter(...)` çağrılabilir. **Doğrusu:** `filter` ve `map` `List`'te yok; önce `users.stream()` açılır, sonra `filter`/`map`, en sonda `collect`/`toList()`. (Soru: 2026-11-26)

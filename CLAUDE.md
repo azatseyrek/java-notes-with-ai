@@ -12,6 +12,10 @@ Senior frontend developer, Spring Boot'a yeni. Tutorial izliyor ve anlamadığı
 
 ## Öğrenme akışı (araştırmaya dayalı, 2026-11-25)
 Kaynak: `reports/Kanıtlanmış not tutma ve öğrenme yöntemleri.md`.
+- **Cevap kalıbı (2026-12-11):** kod + "neden", tek minimal örnek, sonunda tek satır "nerede bozulur". Hata sorusunda: düzeltme, kök neden, bir dahaki sefere bu hatayı nasıl tanıyacağı. Kanıt: AI'ı açıklama için kullanmak öğretir, işi AI'a devretmek öğretmez (`reports/ai-ile-ogrenme-2026-12-11.md`).
+- Öğrencinin projesine (`ecom-application`) kendiliğinden kod yazma; isterse yaz. Soru projedeki koddan geldiyse kayıtta `**Projemde:** dosya:satır` yaz.
+- Sohbette öğrencinin yaptığı gerçek bir yanlış varsayım düzeltildiyse, kayıtta konu dosyasının `## Yanlış sandıklarım` bölümüne `**Yanlış:** … **Doğrusu:** …` olarak ekle. Uydurma yanlış yazma.
+- "Anladım" bir histir, öğrenildi demek değildir: `INDEX.md` öğrenme sırasındaki kutuyu yalnız öğrenci konuyu sonraki bir günde kaynaksız anlattıktan ya da kur kartını yaptıktan sonra işaretle.
 - **Direkt cevapla.** Cevaptan önce tahmin, deneme veya açıklama isteme. Hata sorularında da çözümü hemen, açıklamasıyla ver. (Kullanıcı tercihi, 2026-11-25.)
 - Cevabın sonunda bazen kendi cümlesiyle özetlemesini iste. Yazarsa konu dosyasına `**Kendi cümlemle:**` paragrafı olarak aynen ekle, yanlış varsa altına düzeltme yaz. Bu paragrafı sen uydurma.
 
@@ -37,6 +41,7 @@ Kayıt yalnızca öğrenci "anladım" (veya "kaydet", "ekle") dediğinde yapıl�
    - Günlüğe bir satır özet ve konu linki ekle.
    - Yeni terimleri sözlüğe ekle.
    - Konuya 1-2 uygulama kartı ekle (`KARTLAR.md`). Öğrenciden de ara sıra bir kart sorusu yazmasını iste.
+   - Konunun ilk kaydında bir **Kur** kartı da ekle (`**Tip:** Kur`): videoya bakmadan kurulacak küçük bir görev + kontrol listesi.
    - Yeni konu veya ilişki varsa zihin haritasını ve `INDEX.md` dosyasını güncelle.
 
    - Son adım: `node build.mjs` çalıştır (web uygulamasının verisini günceller).
@@ -51,6 +56,9 @@ Uygulamanın notları okuyabilmesi için biçimi koru:
 - `**Frontend karşılığı:**`, `**Dikkat...**`, `**Önemli:**` ile başlayan paragraflar renkli kutu olur.
 - Sözlük satırı: `| Terim | Tanım | Akılda tut | [Ad](konular/dosya.md) |`. "Akılda tut" günlük hayat örneğidir; uygun değilse mini kod yaz. Tekrar kartları ve "Kendini sına" bu tablodan üretilir, tanımı kendi başına anlaşılır yaz.
 - Table hücrelerinde `|` kullanma. İç içe liste ve alıntı (`>`) desteklenmez.
+
+## İlerleme verisi
+Uygulamadaki "İlerlemeyi indir" dosyası (`spring-notlar-ilerleme-*.json`: `cards`, `topics`, `log`) `progress/` klasörüne konursa, "nerede zorlanıyorum?" sorusunda oradan sık yanlış yapılan kartları ve tarihi geçmiş konuları bul, o konulara odaklan. İlerleme her tarayıcıda ve adreste (dosya, brain:8100) ayrı tutulur.
 
 ## Özet istekleri
 - "Bugün ne öğrendim?": günün kaydını oku, konulara göre gruplayıp kısa örneklerle özetle.

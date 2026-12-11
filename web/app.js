@@ -99,7 +99,7 @@
         const para = [lines[i++]];
         while (i < lines.length && lines[i].trim() && !isBlock(lines[i])) para.push(lines[i++]);
         const text = para.join(' ');
-        const cls = /^\*\*Frontend karşılığı/.test(text) ? 'callout fe' : /^\*\*(Dikkat|Önemli)/.test(text) ? 'callout warn' : '';
+        const cls = /^\*\*(Frontend karşılığı|Kendi cümlemle)/.test(text) ? 'callout fe' : /^\*\*(Dikkat|Önemli|Yanlış:|Nerede bozulur)/.test(text) ? 'callout warn' : '';
         out.push(`<p${cls ? ` class="${cls}"` : ''}>${inline(text)}</p>`);
       }
     }

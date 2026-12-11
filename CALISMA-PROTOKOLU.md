@@ -5,7 +5,7 @@ Parçaların ayrı ayrı araştırma desteği var; bütün hali test edilmedi. S
 ## Before: video öncesi (5-10 dk)
 - Tek bir hedef yaz (örnek: validation'lı bir POST endpoint ve testi)
 - Videonun cevaplaması gereken 2-4 soru yaz
-- TypeScript / NestJS bilgine göre tahminini yaz
+- Bildiklerinle kısa bir tahmin yaz
 - Tanıdık bir görevse önce kısaca kendin dene
 
 ## During: video sırasında
