@@ -474,8 +474,8 @@
   const glossary = () => {
     view.innerHTML = `<div class="page"><h1>Sözlük</h1>
       <input class="filter" type="search" placeholder="Terim filtrele" aria-label="Terim filtrele">
-      <div class="table"><table><thead><tr><th>Terim</th><th>Tanım</th><th>Akılda tut</th><th>Konu</th></tr></thead><tbody>
-      ${terms.map((t) => `<tr><td>${inline(t.term)}</td><td>${inline(t.def)}</td><td>${inline(t.hint)}</td><td>${byId.has(t.topic) ? `<a href="#/konu/${t.topic}">${esc(byId.get(t.topic).title)}</a>` : ''}</td></tr>`).join('')}
+      <div class="table"><table class="glossary"><thead><tr><th>Terim</th><th>Tanım</th><th>Akılda tut</th><th>Konu</th></tr></thead><tbody>
+      ${terms.map((t) => `<tr><td class="term">${inline(t.term)}</td><td data-label="Tanım">${inline(t.def)}</td><td data-label="Akılda tut">${inline(t.hint)}</td><td data-label="Konu">${byId.has(t.topic) ? `<a href="#/konu/${t.topic}">${esc(byId.get(t.topic).title)}</a>` : ''}</td></tr>`).join('')}
       </tbody></table></div></div>`;
     view.querySelector('.filter').oninput = (e) => {
       const q = norm(e.target.value);

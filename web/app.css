@@ -160,4 +160,15 @@ details details { margin-top: 10px; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; position: fixed; z-index: 4; left: 0; width: min(300px, 85vw); background: var(--surface); }
   body.menu-open .sidebar { display: block; }
+  /* Sözlük: telefonda her terim bir kart */
+  .glossary, .glossary tbody, .glossary tr, .glossary td { display: block; width: 100%; }
+  .glossary { background: none; }
+  .glossary thead { display: none; }
+  .glossary tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+  .glossary tr[hidden] { display: none; }
+  .glossary td { border: 0; padding: 3px 0; }
+  .glossary td.term { font-weight: 600; font-size: 16px; padding-bottom: 6px; }
+  .glossary td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+  .glossary td:empty { display: none; }
+  .glossary td code { white-space: normal; overflow-wrap: anywhere; }
 }
