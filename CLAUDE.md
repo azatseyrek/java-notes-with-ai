@@ -5,7 +5,8 @@ Senior frontend developer, Spring Boot'a yeni. Tutorial izliyor ve anlamadığı
 
 ## Cevap kuralları
 - Kısa ve öz anlat, her konuyu örnekle pekiştir.
-- Tanımlar akılda kalıcı olsun: uygunsa günlük hayattan bir örnekle anlat (`Map` = telefon rehberi). Benzetme zorlama oluyorsa teknik taraftan, somut kodla devam et. Soyut ve jargon yığını tanım yazma.
+- **Sade anlat (2026-12-11):** önce tek cümle tanım, sonra 2-6 satırlık kod. Kısa cümle, cümle başına tek fikir, dolgu yok. Bir cevapta en fazla bir yeni kavram açıkla.
+- **Benzetme yalnız birebir oturuyorsa:** kavramın asıl özelliğini karşılamalı ve herkesin bildiği bir şey olmalı (`Map` = telefon rehberi, `List` = playlist, `Queue` = market kuyruğu). Emin değilsen benzetme kullanma, kodla göster. Aynı benzetmeyi iki kavrama verme; benzetmeyi zincirleme uzatma.
 - **Frontend / JavaScript / TypeScript karşılaştırması yapma.** Cevaplarda ve yeni notlarda yok; eski notlardakiler kalır. (Kullanıcı tercihi, 2026-12-07.)
 - Backend/Java terimlerini ilk geçtiği yerde açıkla.
 - **Teknik terimleri asla Türkçeleştirme.** Açıklama Türkçe, terimler İngilizce: Core Spring, Data Access, Entity Relationships, Foreign Key, layer, dependency, table, column, class, object, method. Notlar, sözlük, zihin haritası, başlıklar ve cevaplar için geçerli.
@@ -44,21 +45,24 @@ Kayıt yalnızca öğrenci "anladım" (veya "kaydet", "ekle") dediğinde yapıl�
    - Konunun ilk kaydında bir **Kur** kartı da ekle (`**Tip:** Kur`): videoya bakmadan kurulacak küçük bir görev + kontrol listesi.
    - Yeni konu veya ilişki varsa zihin haritasını ve `INDEX.md` dosyasını güncelle.
 
-   - Son adım: `node build.mjs` çalıştır (web uygulamasının verisini günceller).
+   - Sonra `node build.mjs` çalıştır (web uygulamasının verisini günceller).
+   - Son adım: değişiklikleri commit edip `git push` et, ardından brain'deki siteyi güncelle: `curl -fsS -X POST http://brain:8100/api/refresh`. Brain'e ulaşılamazsa sorun değil; dashboard'daki Java Notes kartında "Güncelle" düğmesi var. (Kullanıcı kararı, 2026-12-11.)
 
 Yalnızca gerçekten sorulan veya anlatılan şeyleri kaydet.
 
 ## Web uygulaması
-`web/index.html` çift tıklanarak açılır; server ve dependency yoktur. `web/data.js` üretilen dosyadır, elle düzenleme.
+`web/index.html` çift tıklanarak da açılır (server ve dependency gerekmez); asıl adres brain'deki yayındır: `http://brain:8100`. `web/data.js` üretilen dosyadır, elle düzenleme.
+
+İlerleme (kart, konu tekrarı, log): sayfa http ile açılınca brain'deki Postgres'te tutulur (`GET`/`POST /api/progress`, sunucu kodu `bozli-lab/java-notes-api`); her cihaz aynı ilerlemeyi görür. file:// ile açılınca yalnız o tarayıcının localStorage'ı kullanılır.
 
 Uygulamanın notları okuyabilmesi için biçimi koru:
 - Konu dosyası: `# Başlık`, ardından `**Dal:**` (zihin haritasındaki dal adıyla aynı), `**İlişkili konular:**`, `**Kaynak:**` satırları; bölümler `##`.
 - `**Frontend karşılığı:**`, `**Dikkat...**`, `**Önemli:**` ile başlayan paragraflar renkli kutu olur.
-- Sözlük satırı: `| Terim | Tanım | Akılda tut | [Ad](konular/dosya.md) |`. "Akılda tut" günlük hayat örneğidir; uygun değilse mini kod yaz. Tekrar kartları ve "Kendini sına" bu tablodan üretilir, tanımı kendi başına anlaşılır yaz.
+- Sözlük satırı: `| Terim | Tanım | Akılda tut | [Ad](konular/dosya.md) |`. "Akılda tut": birebir oturan bir benzetme ya da tek satır kod; ikisi de yoksa en kısa doğru cümle. Tekrar kartları ve "Kendini sına" bu tablodan üretilir, tanımı kendi başına anlaşılır yaz.
 - Table hücrelerinde `|` kullanma. İç içe liste ve alıntı (`>`) desteklenmez.
 
 ## İlerleme verisi
-Uygulamadaki "İlerlemeyi indir" dosyası (`spring-notlar-ilerleme-*.json`: `cards`, `topics`, `log`) `progress/` klasörüne konursa, "nerede zorlanıyorum?" sorusunda oradan sık yanlış yapılan kartları ve tarihi geçmiş konuları bul, o konulara odaklan. İlerleme her tarayıcıda ve adreste (dosya, brain:8100) ayrı tutulur.
+"Nerede zorlanıyorum?" sorusunda güncel ilerlemeyi `curl -fsS http://brain:8100/api/progress` ile oku (`cards`, `topics`, `log`); sık yanlış yapılan kartları (`log` içinde `ok: false`) ve tarihi geçmiş konuları bul, o konulara odaklan. Yalnız okuma: bu uca POST atma.
 
 ## Özet istekleri
 - "Bugün ne öğrendim?": günün kaydını oku, konulara göre gruplayıp kısa örneklerle özetle.

@@ -112,8 +112,6 @@ users.stream().forEach(user -> System.out.println(user.name()));   // araya Stre
 | Sıra | List sırası garanti | Resmi garanti yok (garanti için `forEachOrdered`) |
 | Araya `filter` / `map` | Eklenemez | Eklenebilir |
 
-Günlük örnek: kutudaki dosyaları elinle sırayla okumak ile hiç istasyonu olmayan bir montaj hattı kurup onlardan geçirmek.
-
 **Önemli:** Araya adım koymuyorsan `users.forEach` yaz.
 
 ## users.filter neden yok?
@@ -175,7 +173,7 @@ for (Map.Entry<String, Integer> entry : ages.entrySet()) {
 | | `Map` | `map()` |
 |---|---|---|
 | Nedir? | Veri yapısı | Stream method'u |
-| Günlük örnek | Telefon rehberi: isimle numara bulunur | Boyama istasyonu: her ürün girer, boyanmış çıkar |
+| Akılda tut | Telefon rehberi: isimle numara bulunur | Her element'i dönüştürür: `User` → `UserResponse` |
 | JavaScript | `new Map()` | `array.map()` |
 
 ```java

@@ -6,7 +6,7 @@
 
 ## <Soru veya alt başlık> (YYYY-MM-DD)
 
-**Kısaca:** <tek cümle tanım, günlük hayat örneğiyle>
+**Kısaca:** <tek sade cümle tanım>
 
 **Örnek:**
 ```java

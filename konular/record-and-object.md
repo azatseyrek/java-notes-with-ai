@@ -6,7 +6,7 @@
 
 ## record nedir?
 
-Veri taşımak için yeni bir **type** tanımlamanın kısa yoludur. Günlük örnek: boş bir kimlik kartı şablonu; her doldurulan kart bir object'tir.
+Veri taşıyan yeni bir **type** tanımlamanın kısa yoludur. `record` type'tır; `new` ile ondan üretilen her değer bir object'tir.
 
 ```java
 record User(Long id, String name, String password) { }   // type tanımı
