@@ -17,6 +17,94 @@
     },
     set(key, value) {
       try { localStorage.setItem('sb:' + key, JSON.stringify(value)); } catch { /* depolama kapalı */ }
+      if (key === 'cards' || key === 'topics') sync.track(key, value);
+    },
+  };
+
+  /* ---------- sunucu eşitlemesi ----------
+     http(s) ile açılınca ilerleme sunucudaki veritabanında tutulur (GET/POST /api/progress);
+     localStorage önbellektir. file:// ile açılınca yalnız bu tarayıcı kullanılır. */
+  const sync = {
+    api: /^https?:$/.test(location.protocol) ? location.origin + '/api/' : null,
+    on: false,
+    snap: { cards: {}, topics: {} },
+    pending() { return store.get('pending', null) || { cards: {}, topics: {}, log: [] }; },
+    keep(p) { try { localStorage.setItem('sb:pending', JSON.stringify(p)); } catch { /* depolama kapalı */ } },
+    track(kind, next) {
+      if (!this.on) return;
+      const prev = this.snap[kind] || {};
+      const p = this.pending();
+      for (const k of new Set([...Object.keys(prev), ...Object.keys(next || {})])) {
+        const v = next?.[k] ?? null;
+        if (JSON.stringify(prev[k] ?? null) !== JSON.stringify(v)) p[kind][k] = v;
+      }
+      this.snap[kind] = JSON.parse(JSON.stringify(next || {}));
+      this.keep(p);
+      this.flush();
+    },
+    log(entry) {
+      if (!this.on) return;
+      const p = this.pending();
+      p.log.push(entry);
+      this.keep(p);
+      this.flush();
+    },
+    replace(data) {
+      if (!this.on) return;
+      this.snap = { cards: JSON.parse(JSON.stringify(data.cards)), topics: JSON.parse(JSON.stringify(data.topics)) };
+      this.keep({ replace: true, cards: data.cards, topics: data.topics, log: data.log });
+      this.flush();
+    },
+    async request(path, body) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const res = await fetch(this.api + path, body === undefined ? { cache: 'no-store', signal: ctrl.signal }
+          : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+        if (!res.ok) throw new Error(String(res.status));
+        return await res.json();
+      } finally { clearTimeout(timer); }
+    },
+    busy: null,
+    flush() {
+      if (!this.on || this.busy) return this.busy;
+      const p = this.pending();
+      if (!p.replace && !Object.keys(p.cards).length && !Object.keys(p.topics).length && !p.log.length) return null;
+      this.keep({ cards: {}, topics: {}, log: [] });
+      this.busy = this.request('progress', p).then(
+        () => { this.busy = null; return this.flush(); }, // gönderim sırasında biriken değişiklikler
+        () => {
+          // Gönderilemedi: yeni değişikliklerle birleştirip sonra tekrar dene.
+          const now = this.pending();
+          this.keep({ ...p, cards: { ...p.cards, ...now.cards }, topics: { ...p.topics, ...now.topics }, log: [...p.log, ...now.log] });
+          this.busy = null;
+        });
+      return this.busy;
+    },
+    async pull() {
+      await this.flush();
+      const left = this.pending();
+      if (left.replace || Object.keys(left.cards).length || Object.keys(left.topics).length || left.log.length) return false; // hâlâ gönderilmemiş değişiklik var
+      const remote = await this.request('progress');
+      this.snap = { cards: remote.cards || {}, topics: remote.topics || {} };
+      try {
+        localStorage.setItem('sb:cards', JSON.stringify(this.snap.cards));
+        localStorage.setItem('sb:topics', JSON.stringify(this.snap.topics));
+        localStorage.setItem('sb:log', JSON.stringify(remote.log || []));
+      } catch { /* depolama kapalı */ }
+      return true;
+    },
+    async start() {
+      if (!this.api) return;
+      try {
+        const remote = await this.request('progress');
+        const empty = !Object.keys(remote.cards || {}).length && !Object.keys(remote.topics || {}).length && !(remote.log || []).length;
+        const local = { cards: store.get('cards', {}), topics: store.get('topics', {}), log: store.get('log', []) };
+        const hasLocal = Object.keys(local.cards).length || Object.keys(local.topics).length || local.log.length;
+        this.on = true;
+        if (empty && hasLocal) this.replace(local); // ilk kez: bu tarayıcıdaki ilerlemeyi sunucuya taşı
+        else await this.pull();
+      } catch { this.on = false; /* sunucu yok: yalnız bu tarayıcı */ }
     },
   };
   const day = (offset = 0) => {
@@ -171,7 +259,11 @@
   const NEW_PER_DAY = 10;
   const cardState = () => store.get('cards', {});
 
-  const logReview = (entry) => store.set('log', [...store.get('log', []), { at: new Date().toISOString(), ...entry }].slice(-3000));
+  const logReview = (entry) => {
+    const row = { at: new Date().toISOString(), ...entry };
+    store.set('log', [...store.get('log', []), row].slice(-3000));
+    sync.log(row);
+  };
 
   const appCards = (files['KARTLAR.md'] || '').split(/^## /m).slice(1).map((chunk) => {
     const [head, ...rest] = chunk.split('\n');
@@ -273,6 +365,7 @@
         const isObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
         if (!isObject(data.cards) || !isObject(data.topics) || !Array.isArray(data.log)) throw new Error('format');
         if (!confirm('Bu tarayıcıdaki ilerleme, dosyadakiyle değiştirilecek. Devam edilsin mi?')) return;
+        sync.replace(data);
         ['cards', 'topics', 'log'].forEach((k) => store.set(k, data[k]));
         route();
       } catch {
@@ -302,7 +395,7 @@
       ${branches.map((b) => `<h2>${esc(b)}</h2><div class="grid">${inBranch(b).map((t) => topicLink(t, 'card')).join('')}</div>`).join('')}
       ${roadmap.trim() ? `<h2>Öğrenme sırası</h2>${markdown(roadmap)}` : ''}
       <h2>İlerleme yedeği</h2>
-      <p class="lead">İlerleme yalnızca bu tarayıcıda saklanır. Ara sıra yedek al.</p>
+      <p class="lead">${sync.on ? 'İlerleme sunucudaki veritabanında saklanır; bu adresi açan her cihaz aynı ilerlemeyi görür.' : 'İlerleme yalnızca bu tarayıcıda saklanır. Ara sıra yedek al.'}</p>
       <div class="related"><button class="btn" id="save">İlerlemeyi indir</button>
         <label class="btn">İlerlemeyi yükle<input type="file" id="load" accept=".json,application/json" hidden></label></div>
     </div>`;
@@ -625,5 +718,10 @@
   };
 
   window.addEventListener('hashchange', route);
-  route();
+  // Başka cihazdaki tekrarları görmek için sekmeye dönünce sunucudan tazele (tekrar sırasında değil).
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || !sync.on) return;
+    try { if (await sync.pull() && location.hash !== '#/tekrar') route(); } catch { /* çevrimdışı */ }
+  });
+  sync.start().finally(route);
 })();
